@@ -14,32 +14,32 @@ public class calculadora {
         System.out.println("Digite o 2° número inteiro: ");
         y = sc.nextInt();
         boolean valida;
-        do{
-        System.out.println("Qual operacao matematica deseja realizar?(+, -, *, /)");
-        operacao = sc.next().charAt(0);
-        valida = true;
+        do {
+            System.out.println("Qual operacao matematica deseja realizar?(+, -, *, /)");
+            operacao = sc.next().charAt(0);
+            valida = true;
 
-        switch  (operacao) {
-            case '+':
-                resultado = x + y;
-                break;
-            case '-':
-                resultado = x - y;
-                break;
-            case '*':
-                resultado = x * y;
-                break;
-            case '/':
-                resultado = (float)x / y;
-                break;
-            default:
-                System.out.println("Operação inválida. Tente navamente");
-                valida = false;
-        }
-    while (valida == false) 
+            switch  (operacao) {
+                case '+':
+                    resultado = x + y;
+                    break;
+                case '-':
+                    resultado = x - y;
+                    break;
+                case '*':
+                    resultado = x * y;
+                    break;
+                case '/':
+                    resultado = (float)x / y;
+                    break;
+                default:
+                    System.out.println("Operação inválida. Tente novamente");
+                    valida = false;
+            }
+        } while (!valida);
+
         System.out.println("O resultado da operacao e: " + resultado);
-    }
         sc.close();
-        }
+    }
 }
 
