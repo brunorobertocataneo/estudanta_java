@@ -19,8 +19,8 @@ public class Resolucao1 {
 
         JOptionPane.showMessageDialog(null, "A média da turma é, " + media);
 
-        float menor = 0;
-        float maior = 0;
+        float menor = notas[0];
+        float maior = notas[0];
         for (int i = 1; i < notas.length; i++) {
             if (menor > notas[i])
                 menor = notas[i];
