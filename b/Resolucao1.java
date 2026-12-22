@@ -11,6 +11,9 @@ public class Resolucao1 {
 
         for (int i = 0; i < notas.length; i++){
             String nota = JOptionPane.showInputDialog("Digite sua nota: ");
+            if (nota == null) {
+                return;
+            }
             notas[i] = Float.parseFloat(nota);
             soma += notas[i];
         }
