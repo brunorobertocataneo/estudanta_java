@@ -6,8 +6,6 @@ public class Exercicio1 {
         Scanner sc = new Scanner(System.in);
         int a, b, c, d, e, f, g, h, i, j;
         int maiorNota; 
-        float 2
-        ;
 
         System.out.println("Digite a 1° nota : ");
         a = sc.nextInt();
@@ -70,6 +68,6 @@ public class Exercicio1 {
         sc.close();
 
         System.out.println("A maior nota é: " + maiorNota);
-        System.out.println("A media da turma é: " + (a+ b+ c + d+ e + f + g + h +i + j)/10);
+        System.out.println("A media da turma é: " + ((double) a + b + c + d + e + f + g + h + i + j) / 10);
     }
 }
