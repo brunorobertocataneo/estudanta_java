@@ -13,7 +13,8 @@ public class atividade {
         int i2 = teclado.nextInt();
 
         System.out.print("Resultado : ");
-        System.out.println( i1 + i2);
+        System.out.println((long) i1 + i2);
+        teclado.close();
     }
     
 }
