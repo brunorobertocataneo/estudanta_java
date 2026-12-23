@@ -30,6 +30,11 @@ public class calculadora {
                     resultado = x * y;
                     break;
                 case '/':
+                    if (y == 0) {
+                        System.out.println("Não é possível dividir por zero. Escolha outra operação.");
+                        valida = false;
+                        break;
+                    }
                     resultado = (float)x / y;
                     break;
                 default:
