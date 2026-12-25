@@ -14,8 +14,17 @@ public class Resolucao1 {
             if (nota == null) {
                 return;
             }
-            notas[i] = Float.parseFloat(nota);
-            soma += notas[i];
+            try {
+                float valor = Float.parseFloat(nota);
+                if (!Float.isFinite(valor)) {
+                    throw new NumberFormatException();
+                }
+                notas[i] = valor;
+                soma += valor;
+            } catch (NumberFormatException erro) {
+                JOptionPane.showMessageDialog(null, "Digite uma nota numérica válida.");
+                i--;
+            }
         }
 
         media = soma/notas.length;
