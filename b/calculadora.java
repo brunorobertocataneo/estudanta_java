@@ -5,7 +5,7 @@ public class calculadora {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int x, y;
-        float resultado=0;
+        String resultado = "";
         char operacao;
 
         System.out.println("Digite o 1° número inteiro: ");
@@ -21,13 +21,13 @@ public class calculadora {
 
             switch  (operacao) {
                 case '+':
-                    resultado = x + y;
+                    resultado = Long.toString((long) x + y);
                     break;
                 case '-':
-                    resultado = x - y;
+                    resultado = Long.toString((long) x - y);
                     break;
                 case '*':
-                    resultado = x * y;
+                    resultado = Long.toString((long) x * y);
                     break;
                 case '/':
                     if (y == 0) {
@@ -35,7 +35,7 @@ public class calculadora {
                         valida = false;
                         break;
                     }
-                    resultado = (float)x / y;
+                    resultado = Double.toString((double) x / y);
                     break;
                 default:
                     System.out.println("Operação inválida. Tente novamente");
