@@ -1,73 +1,29 @@
 import java.util.Scanner;
 
 public class Exercicio1 {
-
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int a, b, c, d, e, f, g, h, i, j;
-        int maiorNota; 
+        final int quantidade = 10;
+        long soma = 0;
+        int maiorNota = Integer.MIN_VALUE;
 
-        System.out.println("Digite a 1° nota : ");
-        a = sc.nextInt();
-        maiorNota = a; 
-
-        System.out.println("Digite a 2° nota: ");
-        b = sc.nextInt();
-        if (b > maiorNota) {
-            maiorNota = b; 
+        try (Scanner scanner = new Scanner(System.in)) {
+            for (int indice = 1; indice <= quantidade; indice++) {
+                System.out.println("Digite a " + indice + "° nota:");
+                while (!scanner.hasNextInt()) {
+                    if (!scanner.hasNext()) {
+                        System.out.println("A leitura terminou antes de completar as dez notas.");
+                        return;
+                    }
+                    scanner.next();
+                    System.out.println("Digite uma nota inteira.");
+                }
+                int nota = scanner.nextInt();
+                soma += nota;
+                maiorNota = Math.max(maiorNota, nota);
+            }
         }
-        
-        System.out.println("Digite a 3° nota: ");
-        c = sc.nextInt();
-        if (c > maiorNota) {
-            maiorNota = c;
-        }
-
-        System.out.println("Digite a 4° nota: ");
-        d = sc.nextInt();
-        if (d > maiorNota) {
-            maiorNota = d;
-        }
-
-        System.out.println("Digite a 5° nota: ");
-        e = sc.nextInt();
-        if (e > maiorNota) {
-            maiorNota = e;
-        }
-
-        System.out.println("Digite a 6° nota: ");
-        f = sc.nextInt();
-        if (f > maiorNota) {
-            maiorNota = f;
-        }
-
-        System.out.println("Digite a 7° nota: ");
-        g = sc.nextInt();
-        if (g > maiorNota) {
-            maiorNota = g;
-        }
-
-        System.out.println("Digite a 8° nota: ");
-        h = sc.nextInt();
-        if (h > maiorNota) {
-            maiorNota = h;
-        }
-
-        System.out.println("Digite a 9° nota: ");
-        i = sc.nextInt();
-        if (i > maiorNota) {
-            maiorNota = i;
-        }
-
-        System.out.println("Digite a 10° nota: ");
-        j = sc.nextInt();
-        if (j > maiorNota) {
-            maiorNota = j;
-        }
-
-        sc.close();
 
         System.out.println("A maior nota é: " + maiorNota);
-        System.out.println("A media da turma é: " + ((double) a + b + c + d + e + f + g + h + i + j) / 10);
+        System.out.println("A media da turma é: " + (double) soma / quantidade);
     }
 }
