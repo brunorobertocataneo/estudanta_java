@@ -6,7 +6,6 @@ public class calculadora {
         Scanner sc = new Scanner(System.in);
         int x, y;
         String resultado = "";
-        char operacao;
 
         System.out.println("Digite o 1° número inteiro: ");
         x = sc.nextInt();
@@ -16,20 +15,25 @@ public class calculadora {
         boolean valida;
         do {
             System.out.println("Qual operacao matematica deseja realizar?(+, -, *, /)");
-            operacao = sc.next().charAt(0);
+            if (!sc.hasNext()) {
+                System.out.println("Entrada encerrada sem uma operação válida.");
+                sc.close();
+                return;
+            }
+            String operacao = sc.next();
             valida = true;
 
             switch  (operacao) {
-                case '+':
+                case "+":
                     resultado = Long.toString((long) x + y);
                     break;
-                case '-':
+                case "-":
                     resultado = Long.toString((long) x - y);
                     break;
-                case '*':
+                case "*":
                     resultado = Long.toString((long) x * y);
                     break;
-                case '/':
+                case "/":
                     if (y == 0) {
                         System.out.println("Não é possível dividir por zero. Escolha outra operação.");
                         valida = false;
